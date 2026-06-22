@@ -853,6 +853,27 @@ get_RR0bE_and_k_from_c(int_fast16_t c, uint8_t n, long double f, uint8_t *p)
 			/* tie to even */
 			RR0bE += (RR0bE % 2 != 0) ? 1 : 0;
 		}
+	} else if (k == n - 4) {
+		/* The posit has the form SR...RR0bEE, the precision is 0 */\
+		*p = 0;
+		
+		/* Shift RR0bE three to the left and set the three LSBs to R0b
+		 * and the two e-bits */
+		RR0bE <<= 1;
+		RR0bE |= R0b;
+		RR0bE <<= 2;
+		RR0bE |= e;
+
+		/*
+		 * We round in the bits F...F, i.e. round up if
+		 * f > 0.5 and tie to even if f = 0.5
+		 */
+		if (f > 0.5L) {
+			/* round up */
+			RR0bE += 1;
+		} else if (f == 0.5L) {
+			/* tie to even */
+			RR0bE += (RR0bE % 2 != 0) ? 1 : 0;
 	} else {
 		/*
 		 * We have no space issues. Shift RR0bE 3 to the left
