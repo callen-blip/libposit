@@ -874,6 +874,7 @@ get_RR0bE_and_k_from_c(int_fast16_t c, uint8_t n, long double f, uint8_t *p)
 		} else if (f == 0.5L) {
 			/* tie to even */
 			RR0bE += (RR0bE % 2 != 0) ? 1 : 0;
+		}
 	} else {
 		/*
 		 * We have no space issues. Shift RR0bE 3 to the left
