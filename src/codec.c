@@ -854,7 +854,7 @@ get_RR0bE_and_k_from_c(int_fast16_t c, uint8_t n, long double f, uint8_t *p)
 			RR0bE += (RR0bE % 2 != 0) ? 1 : 0;
 		}
 	} else if (k == n - 4) {
-		/* The posit has the form SR...RR0bEE, the precision is 0 */\
+		/* The posit has the form SR...RR0bEE, the precision is 0 */
 		*p = 0;
 		
 		/* Shift RR0bE three to the left and set the three LSBs to R0b
