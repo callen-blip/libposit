@@ -820,10 +820,10 @@ get_RR0bE_and_k_from_c(int_fast16_t c, uint8_t n, long double f, uint8_t *p)
 
 		/*
 		 * We still have to round now using the bits EEF...F.
-		 * We round up if e >= 2 or e == 2 and f > 0.0, and
+		 * We round up if e > 2 or e == 2 and f > 0.0, and
 		 * have a tie if e = 2 and f = 0.0.
 		 */
-		if (e >= 2 || (e == 2 && f > 0.0L)) {
+		if (e > 2 || (e == 2 && f > 0.0L)) {
 			/* round up */
 			RR0bE += 1;
 		} else if (e == 2 && f == 0.0L) {
